@@ -50,6 +50,9 @@ forth definitions internals
 : empty-buffers   -1 to block-id ;
 : update   -1 to block-dirty ;
 : flush   save-buffers empty-buffers ;
+
+internals definitions transfer bye
+forth definitions internals
 : bye   flush bye ;  ( Standard doesn't seem to require this, not forbid it. )
 
 ( Loading )

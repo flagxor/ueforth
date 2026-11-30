@@ -93,7 +93,6 @@ e: check-boot
   out: cr 
   out: space 
   out: emit 
-  out: bye 
   out: prompt 
   out: terminate 
   out: key? 
