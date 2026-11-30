@@ -375,6 +375,7 @@ e: check-blocks
   out: copy 
   out: thru 
   out: load 
+  out: bye 
   out: flush 
   out: update 
   out: empty-buffers 

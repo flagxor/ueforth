@@ -50,6 +50,7 @@ forth definitions internals
 : empty-buffers   -1 to block-id ;
 : update   -1 to block-dirty ;
 : flush   save-buffers empty-buffers ;
+: bye   flush bye ;  ( Standard doesn't seem to require this, not forbid it. )
 
 ( Loading )
 : load ( n -- ) block 1024 evaluate ;
