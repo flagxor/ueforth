@@ -23,7 +23,7 @@ variable caret
 : +caret! ( n -- ) caret @ + 1024 mod caret ! at-caret ;
 
 : refresh
-   16 0 do 0
+   page 16 0 do 0
      i at-xy scr @ block i 64 * + 64 type
      64 i at-xy 124 ( pipe ) emit
    loop
@@ -57,11 +57,11 @@ variable caret
    dup [char] H [char] @ - = over 127 = or if drop -1 +caret! bl input -1 +caret! exit then
    dup 10 = over 13 = or if drop 64 caret @ 64 mod - +caret! exit then
    dup bl >= if input exit then
-   drop page refresh
+   drop refresh
 ;
 
 : run   begin *key handle-key again ;
-: edit ( n -- ) scr ! page refresh run flush 0 18 at-xy ;
+: edit ( n -- ) scr ! refresh run flush 0 18 at-xy ;
 : e   scr @ edit ;
 
 previous previous previous previous current ! screen
