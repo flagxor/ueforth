@@ -13,7 +13,7 @@
 # limitations under the License.
 
 SetVersions(
-    version='7.0.8.1',
+    version='7.0.8.2',
     stable='7.0.8.0')
 
 Include('posix')
