@@ -49,10 +49,12 @@ variable confirm-old-type
       >r >r >r 1+ r> 1- r> 1+ r> 1-
    again
 ;
-: stars ( n -- ) 1- for 42 emit next ;
+: nchars ( n -- ) swap 1- for dup emit next drop ;
+: stars ( n-- ) [char] * nchars ;
+: equals ( n -- ) [char] = nchars ;
 : expect-finish   expected resulted str= if exit then }confirm
-   cr ." Expected:" cr expected resulted diverged type 30 stars cr
-      ." Resulted:" cr resulted expected diverged type 30 stars cr 1 throw ;
+   cr ." EXPECTED " 21 equals cr expected resulted diverged type 30 stars cr
+      ." RESULTED " 21 equals cr resulted expected diverged type 30 stars cr 1 throw ;
 
 ( Better error asserts )
 : =assert ( actual expected -- )
@@ -103,7 +105,7 @@ DEFINED? windows [IF]
   : normal old-normal ;
 [THEN]
 )
-: hr   40 for [char] - emit next cr ;
+: hr   40 [char] - nchars cr ;
 : label-test ( xt -- ) replace-line >name type ;
 : run-test ( xt -- ) dup label-test only forth confirm{ ['] wrap-test catch }confirm
    if drop ( cause xt restored on throw ) red ."  FAILED" normal cr

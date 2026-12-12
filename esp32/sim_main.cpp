@@ -116,6 +116,9 @@ static cell_t *simulated(cell_t *sp, const char *op) {
   } else if (op == STR_R_O) {
     *++sp = O_RDONLY;
     return sp;
+  } else if (op == STR_R_W) {
+    *++sp = O_RDWR;
+    return sp;
   } else if (op == STR_OPEN_FILE) {
     cell_t mode = *sp--;
     cell_t len = *sp--;
@@ -130,6 +133,24 @@ static cell_t *simulated(cell_t *sp, const char *op) {
     cell_t w = fstat(*sp, &st);
     *sp = (cell_t) st.st_size;
     *++sp = w < 0 ? errno : 0;
+    return sp;
+  } else if (op == STR_RESIZE_FILE) {
+    struct stat st;
+    cell_t w = fstat(*sp--, &st);
+    if (w < 0 || st.st_size != *sp) {
+      *sp = 1;
+    } else {
+      *sp = 0;
+    }
+    return sp;
+  } else if (op == STR_REPOSITION_FILE) {
+    cell_t w = lseek(*sp, sp[-1], SEEK_SET);
+    --sp;
+    if (w < 0) {
+      *sp = errno;
+      return sp;
+    }
+    *sp = 0;
     return sp;
   } else if (op == STR_READ_FILE) {
     cell_t fd = *sp--;

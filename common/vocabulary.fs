@@ -60,7 +60,7 @@ transfer{
   parse-quote digit $@ raw.s
   tib-setup input-limit sp-limit ?stack
   [SKIP] [SKIP]' raw-ok boot-prompt free.
-  $place zplace BUILTIN_MARK
+  $place zplace BUILTIN_MARK restore-blk raw-evaluate
   nest-depth handler +evaluate1 do-notfound interpret0
 }transfer
 

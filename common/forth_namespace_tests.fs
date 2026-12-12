@@ -58,6 +58,7 @@ e: check-highlevel-floats
 e: check-boot
   out: quit 
   out: evaluate 
+  out: blk 
   out: refill 
   out: tib 
   out: accept 

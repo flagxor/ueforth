@@ -29,6 +29,7 @@ needs structures_tests.fs
 needs fault_tests.fs
 needs including_tests/including_tests.fs
 needs modules_tests.fs
+needs block_tests.fs
 needs ../lib/hashing/sha1_tests.fs
 needs ../lib/hashing/sha256_tests.fs
 run-tests

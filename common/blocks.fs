@@ -52,11 +52,12 @@ forth definitions internals
 : flush   save-buffers empty-buffers ;
 
 internals definitions transfer bye
+: restore-block   blk @ 0< 0= if blk @ block 'tib ! then ;   ' restore-block is restore-blk
 forth definitions internals
 : bye   flush bye ;  ( Standard doesn't seem to require this, not forbid it. )
 
 ( Loading )
-: load ( n -- ) block 1024 evaluate ;
+: load ( n -- ) dup >r block 1024 r> raw-evaluate ;
 : thru ( a b -- ) over - 1+ for aft dup >r load r> 1+ then next drop ;
 
 ( Utility )
@@ -64,7 +65,9 @@ forth definitions internals
    swap block pad 1024 cmove pad swap block 1024 cmove update ;
 
 ( Editing )
-: list ( n -- ) scr ! ." Block " scr @ . cr scr @ block
+: list ( n -- )
+   scr ! 49 for [char] - emit next
+   ."  BLOCK " scr @ . cr scr @ block
    15 for dup 63 type [char] | emit space 15 r@ - . cr 64 + next drop ;
 internals definitions
 : @line ( n -- ) 64 * scr @ block + ;

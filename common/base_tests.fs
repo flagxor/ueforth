@@ -235,3 +235,8 @@ e: test-postpone
   out: 7 
   out: 4 3 
 ;e
+
+e: test-evaluate
+  s" 123 . cr" evaluate
+  out: 123 
+;e

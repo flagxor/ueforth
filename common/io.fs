@@ -109,11 +109,14 @@ sp0 'stack-cells @ 2 3 */ cells + constant sp-limit
            sp-limit sp@ < if ." STACK OVERFLOW " -3 throw then ;
 
 ( REPL )
+variable blk   -1 blk !   defer restore-blk   ' nop is restore-blk
 : default-prompt   ."  ok" cr raw.s ;  ' default-prompt is prompt
 : evaluate-buffer   begin >in @ #tib @ < while ?stack +evaluate1 repeat ?stack ;
-: evaluate ( a n -- ) 'tib @ >r #tib @ >r >in @ >r
-                      #tib ! 'tib ! 0 >in ! evaluate-buffer
-                      r> >in ! r> #tib ! r> 'tib ! ;
+: raw-evaluate ( a n blk -- )
+   blk @ >r 'tib @ >r #tib @ >r >in @ >r
+   blk ! #tib ! 'tib ! 0 >in ! evaluate-buffer
+   r> >in ! r> #tib ! r> 'tib ! r> blk ! restore-blk ;
+: evaluate ( a n -- ) -1 raw-evaluate ;
 : evaluate&fill
    begin >in @ #tib @ >= if prompt refill drop then evaluate-buffer again ;
 : quit
