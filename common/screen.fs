@@ -19,6 +19,8 @@ current @
 vocabulary screen  screen definitions
 
 variable caret
+: at-caret   caret @ 64 /mod at-xy ;
+: +caret! ( n -- ) caret @ + 1024 mod caret ! at-caret ;
 
 : refresh
    16 0 do 0
@@ -26,13 +28,12 @@ variable caret
      64 i at-xy 124 ( pipe ) emit
    loop
    0 16 at-xy 64 0 do [char] - emit loop
-   0 17 at-xy scr @ . ."       ^X=Exit ^L=Refresh"
-   caret @ 64 /mod at-xy
+   0 17 at-xy scr @ . ."       ^X=Exit ^W=Wipe ^L=Refresh"
+   0 +caret!
 ;
 
-: +caret! ( n -- ) caret @ + 1024 mod caret ! refresh ;
 : +scr! ( n -- ) scr @ + 0 max scr ! refresh flush ;
-: input ( ch -- ) scr @ block caret @ + c! update 1 +caret! refresh ;
+: input ( ch -- ) at-caret dup emit scr @ block caret @ + c! update 1 +caret! ;
 
 : handle-esc
     key
@@ -52,6 +53,7 @@ variable caret
 : handle-key ( ch -- )
    dup 27 = if drop handle-esc exit then
    dup [char] X [char] @ - = if drop rdrop exit then
+   dup [char] W [char] @ - = if drop scr @ block 1024 bl fill update refresh exit then
    dup [char] H [char] @ - = over 127 = or if drop -1 +caret! bl input -1 +caret! exit then
    dup 10 = over 13 = or if drop 64 caret @ 64 mod - +caret! exit then
    dup bl >= if input exit then

@@ -59,10 +59,11 @@ SCREEN E ( -- ) Enter the block in SCR @
 
 NOTE: On ESP32 requires connection over an ANSI serial terminal like Putty.
 
-LIMITATIONS: Redraw is very inefficient.
+LIMITATIONS: Doesn't automatically wipe 0-filled blocks.
 
 Keys:
   Ctrl-X      -- Quits and flushes.
+  Ctrl-W      -- Wipes the current screen (fills with spaces).
   Ctrl-L      -- Redraw the screen.
   Backspace   -- Delete a character backwards.
   Arrow Keys  -- Movement.
