@@ -506,6 +506,7 @@ e: check-desktop
 ;e
 
 e: check-filetools
+  out: screen 
   out: visual 
   check-ansi
   check-blocks
