@@ -51,6 +51,24 @@ Keys:
   PgUp/PgDn       -- Scroll up/down a page.
 </pre>
 
+<h5>Screen Editor</h5>
+<p><b>Requires v7.0.8.2+</b></p>
+<pre>
+SCREEN EDIT ( n --) Enters a screen editor for a block.
+SCREEN E ( -- ) Enter the block in SCR @
+
+NOTE: On ESP32 requires connection over an ANSI serial terminal like Putty.
+
+LIMITATIONS: Redraw is very inefficient.
+
+Keys:
+  Ctrl-X      -- Quits and flushes.
+  Ctrl-L      -- Redraw the screen.
+  Backspace   -- Delete a character backwards.
+  Arrow Keys  -- Movement.
+  PgUp/PgDn   -- Scroll up/down a block.
+</pre>
+
 <h5>Blocks</h5>
 <pre>
 USE ( "name" -- ) Use "name" as the blockfile, e.g. USE /spiffs/foo
